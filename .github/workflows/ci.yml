@@ -45,20 +45,26 @@ jobs:
     needs: unit-and-validate
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    environment: staging
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
+        uses: actions/checkout@v5
 
       - name: Install Databricks CLI
         uses: databricks/setup-cli@main
 
       - name: Deploy DABs bundle (staging)
+        if: env.DATABRICKS_TOKEN != ''
         env:
           DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
           DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
         run: databricks bundle deploy -t staging
+
+      - name: Smoke check staging bundle
+        if: env.DATABRICKS_TOKEN != ''
+        env:
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+        run: |
+          databricks bundle validate -t staging
+          databricks bundle summary -t staging
