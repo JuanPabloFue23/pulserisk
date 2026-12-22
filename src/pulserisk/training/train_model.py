@@ -12,7 +12,7 @@ from sklearn.preprocessing import StandardScaler
 def train_and_register(
     training_set,
     model_fqn: str = "workspace.pulserisk_dev.pulserisk_churn_model",
-    experiment_name: str = "/Users/juan-pablo.fuentes-higuera@capgemini.com/pulserisk_churn",
+    experiment_name: str = "/Users/juan-pablo.fuentes-higuera@capgemini.com/pulserisk/pulserisk_churn_dev",
 ):
     mlflow.set_registry_uri("databricks-uc")
     mlflow.set_experiment(experiment_name)

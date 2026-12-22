@@ -33,3 +33,6 @@ targets:
     variables:
       catalog: workspace
       schema: pulserisk_prod
+
+include:
+  - resources/jobs.yml
