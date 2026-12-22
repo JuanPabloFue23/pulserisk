@@ -1,0 +1,35 @@
+bundle:
+  name: pulserisk
+
+variables:
+  catalog:
+    description: "Unity Catalog name"
+    default: workspace
+  schema:
+    description: "Target schema name"
+    default: pulserisk_dev
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: workspace
+      schema: pulserisk_dev
+
+  staging:
+    workspace:
+      root_path: /Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: workspace
+      schema: pulserisk_staging
+
+  prod:
+    mode: production
+    workspace:
+      root_path: /Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: workspace
+      schema: pulserisk_prod
